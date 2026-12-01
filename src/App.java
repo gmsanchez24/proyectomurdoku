@@ -268,4 +268,32 @@ public class App {
             return false;
         }
     }
+
+    public static boolean personajeFila(int x){
+        
+        boolean personajeFila = true;
+        for (int i = 0; i < TAM; i++) {
+            for (int j = 0; j < letras.length; j++) {
+                if (tablero[x-1][i]== letras[j]) {
+                System.out.println("En la fila de la condenada introducida ya hay un personaje");
+                return false;
+                }
+            } 
+        }
+        return personajeFila;
+    }
+
+    public static boolean personajeColumna(int y){
+        
+        boolean personajeColumna = true;
+        for (int i = 0; i < TAM; i++) {
+            for (int j = 0; j < letras.length; j++) {
+                if (tablero[i][y-1]== letras[j]) {
+                System.out.println("En la fila de la condenada introducida ya hay un personaje");
+                return false;
+                }
+            } 
+        }
+        return personajeColumna;
+    }
 }
