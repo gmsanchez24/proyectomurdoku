@@ -19,7 +19,7 @@ public class App {
     static final int PIEDRA = 5;
     static final int MESA = 6;
 
-    static Scanner teclado = new Scanner(System.in);
+    static Scanner sc = new Scanner(System.in);
 
     // Tablero donde se colocan los personajes
     static char[][] tablero = new char[TAM][TAM];
@@ -59,9 +59,70 @@ public class App {
     // Indica qué personajes ya están colocados
     static boolean[] colocados = new boolean[7];
 
+    static String[] pistas = {
+        "Estaba sobre una alfombra", 
+        "Estaba sentado en una silla en el Cenador", 
+        "Estaba en la Zona de picnic",
+        "Estaba junto a unas flores y junto a un árbol", 
+        "Estaba sentado en una silla", 
+        "Estaba en el Estanque. Estaba al norte de Ethan", 
+        "Era la víctima. Estaba sola con el asesino"
+    };
+
 
     public static void main(String[] args) {
+        char colocar;
+        int x;
+        int y=0;
+        int selector;
+        reiniciarTablero();
+        mostrarTablero();
+        do {
+            System.out.println("Selecciona una acción:");
+            System.out.println("    1. Colocar personaje");
+            System.out.println("    2. Quitar personaje");
+            selector = sc.nextInt();
+            sc.nextLine();
+            switch (selector) {
+                case 1:
+                    mostrarTablero();
+                    personajesNoColocados();
+                    System.out.println("----------------------------------------------------");
+                    mostrarPistas();
+                    System.out.println("----------------------------------------------------");
+                    System.out.println("Introduce la inicial del personaje que deseas colocar");
+                    colocar = sc.next().charAt(0);
+                    System.out.println("----------------------------------------------------");
+                    do {
+                       System.out.println("Introduce la fila donde deseas colocarlo");
+                        x = sc.nextInt();
+                        sc.nextLine();
+                        if ((x<0 && x>TAM+1)) {
+                            System.out.println("Introduce la columna donde deseas colocarlo");
+                            y = sc.nextInt();
+                            sc.nextLine();
+                        }else{}
+                         
+                    } while ((x<0 && x>TAM+1) || (y<0 && y>TAM+1));
+                    
+                    break;
+                case 2:
+                    if (hayPersonaje()) {
+                        mostrarTablero();
+                        System.out.println("----------------------------------------------------");
+                        System.out.println("Personajes colocados:");
+                        personajesColocados();
+                        System.out.println("Introduce la inicial del personaje que deseas quitar");
+                        colocar = sc.next().charAt(0);
+                        quitarPersonaje(colocar);
+                    }else{System.out.println("Todavia no hay ningun personaje en el tablero.");}
 
+                    break;
+            
+                default:
+                    break;
+            }
+        } while (finalizado());   
     }
 
     // Devuelve el símbolo correspondiente a un elemento
@@ -105,4 +166,106 @@ public class App {
 
     }
 
+    public static void reiniciarTablero(){
+        for (int i = 0; i < TAM; i++) {
+            for (int j = 0; j < TAM; j++) {
+                tablero[i][j] = simboloElemento(elementos[i][j]);
+            }
+        }
+    }
+
+    public static void mostrarTablero(){
+        for (int i = 0; i < TAM; i++) {
+            if (i==0) {
+                    System.out.println("---------");
+                }
+                System.out.print("|");
+            for (int j = 0; j < TAM; j++) {
+                System.out.print(tablero[i][j]);
+            }
+            System.out.print("|");
+            System.out.println();
+            if (i==tablero.length-1) {
+                    System.out.println("---------");
+            }
+        }
+    }
+
+    public static void personajesNoColocados(){
+        System.out.println("Personajes restantes");
+        for (int i = 0; i < colocados.length; i++) {
+            if (colocados[i]==false) {
+                System.out.print(nombres[i] + " | ");
+            }
+        }
+        System.out.println();
+    }
+
+
+     public static void personajesColocados(){
+        System.out.println("Personajes restantes");
+        for (int i = 0; i < colocados.length; i++) {
+            if (colocados[i]==true) {
+                System.out.print(nombres[i] + " | ");
+            }
+        }
+        System.out.println();
+    }
+
+
+    public static boolean finalizado(){
+        boolean finalizado = true;
+        for (int i = 0; i < colocados.length; i++) {
+            if (colocados[i]==true) {
+                finalizado = true;
+            } else{ return false;}
+        }
+        return finalizado;
+    }
+
+    public static void mostrarPistas(){
+        System.out.println("Pistas:");
+        for (int i = 0; i < colocados.length; i++) {
+            if (colocados[i]==false) {
+                System.out.println(nombres[i] + ": " + pistas[i]);
+            }
+        }
+    }
+
+    public static boolean hayPersonaje(){
+        for (int i = 0; i < colocados.length; i++) {
+            if (colocados[i]==true) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void quitarPersonaje(char quitar){
+        for (int i = 0; i < TAM; i++) {
+            for (int j = 0; j < TAM; j++) {
+                if (String.valueOf(tablero[i][j]).equalsIgnoreCase(String.valueOf(quitar))) {
+                    tablero[i][j] = simboloElemento(elementos[i][j]);
+                }
+            }
+        }
+    }
+
+    public static boolean contienePersonaje(int x, int y){
+        boolean contienePersonaje = false;
+        for (int i = 0; i < letras.length; i++) {
+            if (String.valueOf(tablero[x-1][y-1]).equalsIgnoreCase(String.valueOf(letras[i]))) { 
+                System.out.println("La casilla ya contiene otro personaje: " + tablero[x-1][y-1]);             
+            } else{ contienePersonaje=true;}
+        }
+        return contienePersonaje;
+    }
+
+    public static boolean limites(int x, int y){
+        if (x-1<0 && y-1<0 && x>TAM+1 && y>TAM+1){
+            return true;
+        } else{System.out.println("La coordenada introducida no entra en los limites del tablero");
+            return false;
+        }
+    }
 }
