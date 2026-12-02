@@ -97,11 +97,23 @@ public class App {
                        System.out.println("Introduce la fila donde deseas colocarlo");
                         x = sc.nextInt();
                         sc.nextLine();
-                        if ((x<0 && x>TAM+1)) {
+                        if ((x-1>=0 && x-1<TAM)) {
                             System.out.println("Introduce la columna donde deseas colocarlo");
                             y = sc.nextInt();
                             sc.nextLine();
                         }else{}
+                        if (limites(x, y)) {
+                            if (contienePersonaje(x, y)) {
+                                if (esTransitable(x, y)) {
+                                    if (personajeFila(x)) {
+                                        if (personajeColumna(y)) {
+                                            tablero[x-1][y-1] = colocar;
+                                            colocados[lugarPersonajeIntroducido(colocar)] = true;
+                                        }
+                                    }
+                                }
+                            }
+                        }
                          
                     } while ((x<0 && x>TAM+1) || (y<0 && y>TAM+1));
                     
@@ -122,7 +134,7 @@ public class App {
                 default:
                     break;
             }
-        } while (finalizado());   
+        } while (!finalizado());   
     }
 
     // Devuelve el símbolo correspondiente a un elemento
@@ -203,7 +215,7 @@ public class App {
 
 
      public static void personajesColocados(){
-        System.out.println("Personajes restantes");
+        System.out.println("Personajes colocados");
         for (int i = 0; i < colocados.length; i++) {
             if (colocados[i]==true) {
                 System.out.print(nombres[i] + " | ");
@@ -262,7 +274,7 @@ public class App {
     }
 
     public static boolean limites(int x, int y){
-        if (x-1<0 && y-1<0 && x>TAM+1 && y>TAM+1){
+        if (x-1>=0 && y-1>=0 && x-1<TAM && y-1<TAM){
             return true;
         } else{System.out.println("La coordenada introducida no entra en los limites del tablero");
             return false;
@@ -295,5 +307,15 @@ public class App {
             } 
         }
         return personajeColumna;
+    }
+
+    public static int lugarPersonajeIntroducido(char letra){
+        int lugarPersonaje=0;
+        for (int i = 0; i < letras.length; i++) {
+            if (letra==letras[i]) {
+                lugarPersonaje=i;
+            }
+        }
+        return lugarPersonaje;
     }
 }
