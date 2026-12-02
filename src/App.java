@@ -90,8 +90,11 @@ public class App {
                     System.out.println("----------------------------------------------------");
                     mostrarPistas();
                     System.out.println("----------------------------------------------------");
-                    System.out.println("Introduce la inicial del personaje que deseas colocar");
-                    colocar = sc.next().charAt(0);
+                    do {
+                        System.out.println("Introduce la inicial del personaje que deseas colocar");
+                        colocar = sc.next().charAt(0);
+                    } while (!personajeColocado(colocar) && !personajeExiste(colocar));
+                    
                     System.out.println("----------------------------------------------------");
                     do {
                        System.out.println("Introduce la fila donde deseas colocarlo");
@@ -107,8 +110,7 @@ public class App {
                                 if (esTransitable(x, y)) {
                                     if (personajeFila(x)) {
                                         if (personajeColumna(y)) {
-                                            tablero[x-1][y-1] = colocar;
-                                            colocados[lugarPersonajeIntroducido(colocar)] = true;
+                                            pistasPersonajes(colocar, x, y);
                                         }
                                     }
                                 }
@@ -126,7 +128,11 @@ public class App {
                         personajesColocados();
                         System.out.println("Introduce la inicial del personaje que deseas quitar");
                         colocar = sc.next().charAt(0);
-                        quitarPersonaje(colocar);
+                        if ( colocados[lugarPersonajeIntroducido(colocar)] == true) {
+                            quitarPersonaje(colocar);
+                            colocados[lugarPersonajeIntroducido(colocar)] = false;
+                        } else{System.out.println("El personjae introducido aun no ha sido colocado.");}
+                        
                     }else{System.out.println("Todavia no hay ningun personaje en el tablero.");}
 
                     break;
@@ -170,7 +176,7 @@ public class App {
     // Comprueba si una casilla puede ser ocupada
     public static boolean esTransitable(int fila, int columna) {
 
-        int elemento = elementos[fila][columna];
+        int elemento = elementos[fila-1][columna-1];
 
         return elemento == VACIO
             || elemento == SILLA
@@ -317,5 +323,112 @@ public class App {
             }
         }
         return lugarPersonaje;
+    }
+
+    public static boolean personajeColocado(char colocar){
+        if (colocados[lugarPersonajeIntroducido(colocar)]==false) {
+            return true;
+        }else{
+            System.out.println("El personaje ya ha sido colocado");
+            return false;
+        }
+    }
+
+    public static boolean personajeExiste(char colocar){
+        for (int i = 0; i < letras.length; i++) {
+            if (colocar==letras[i]) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void pistasPersonajes(char colocar, int x, int y) {
+
+        switch (colocar) {
+            case 'A':
+                if (tablero[x - 1][y - 1] == '=') {
+                    tablero[x - 1][y - 1] = colocar;
+                    colocados[lugarPersonajeIntroducido(colocar)] = true;
+                } else {
+                    System.out.println("El personaje" + " " + colocar + " " + "no cumple la condición.");
+                }
+                break;
+
+            case 'B':
+                if (zonas[x - 1][y - 1] == CENADOR) {
+                    tablero[x - 1][y - 1] = colocar;
+                    colocados[lugarPersonajeIntroducido(colocar)] = true;
+                } else {
+                    System.out.println("El personaje" + " " + colocar + " " + "no cumple la condición.");
+                }
+                break;
+
+            case 'C':
+                if (zonas[x - 1][y - 1] == PICNIC) {
+                    tablero[x - 1][y - 1] = colocar;
+                    colocados[lugarPersonajeIntroducido(colocar)] = true;
+                } else {
+                    System.out.println("El personaje" + " " + colocar + " " + "no cumple la condición.");
+                }
+                break;
+
+            case 'D':
+                if (zonas[x - 1][y - 1] == FLORES) {
+                    tablero[x - 1][y - 1] = colocar;
+                    colocados[lugarPersonajeIntroducido(colocar)] = true;
+                } else {
+                    System.out.println("El personaje" + " " + colocar + " " + "no cumple la condición.");
+                }
+
+                if (zonas[x - 1][y - 1] == ARBOL) {
+                    tablero[x - 1][y - 1] = colocar;
+                    colocados[lugarPersonajeIntroducido(colocar)] = true;
+                } else {
+                    System.out.println("El personaje" + " " + colocar + " " + "no cumple la condición.");
+                }
+
+                break;
+
+            case 'E':
+                if (zonas[x - 1][y - 1] == SILLA) {
+                    tablero[x - 1][y - 1] = colocar;
+                    colocados[lugarPersonajeIntroducido(colocar)] = true;
+                } else {
+                    System.out.println("El personaje" + " " + colocar + " " + "no cumple la condición.");
+                }
+                break;
+
+            case 'F':
+                if (zonas[x - 1][y - 1] == ESTANQUE) {
+                    tablero[x - 1][y - 1] = colocar;
+                    colocados[lugarPersonajeIntroducido(colocar)] = true;
+                } else {
+                    System.out.println("El personaje" + " " + colocar + " " + "no cumple la condición.");
+                }
+                break;
+
+            case 'V':
+
+                if (vicky() == true) {
+                    tablero[x - 1][y - 1] = colocar;
+                    colocados[lugarPersonajeIntroducido(colocar)] = true;
+                }
+
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    public static boolean vicky() {
+        for (int i = 0; i < colocados.length - 1; i++) {
+            if (colocados[i] = true) {
+            } else {
+                return false;
+            }
+        }
+        return true;
     }
 }
